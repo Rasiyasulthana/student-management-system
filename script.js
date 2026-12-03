@@ -50,11 +50,11 @@ function loadStudents() {
   }
 
   // ---------- Sample students (first visit only) ----------
-  students.push({ id: 101, name: "Rahul",  age: 21, email: "rahul@gmail.com",  course: "React",      mark: 85, photo: "images/rahul.png" });
-  students.push({ id: 102, name: "Anjali", age: 22, email: "anjali@gmail.com", course: "JavaScript", mark: 35, photo: "images/anjali.png" });
-  students.push({ id: 103, name: "Arjun",  age: 20, email: "arjun@gmail.com",  course: "React",      mark: 65, photo: "images/arjun.png" });
-  students.push({ id: 104, name: "Meera",  age: 23, email: "meera@gmail.com",  course: "Python",     mark: 90, photo: "images/meera.png" });
-  students.push({ id: 105, name: "Nithin", age: 21, email: "nithin@gmail.com", course: "JavaScript", mark: 25, photo: "images/nithin.png" });
+  students.push({ id: 101, name: "Rahul",  age: 21, email: "rahul@gmail.com",  course: "React",      mark: 85, photo: "images/rahul.jpg" });
+  students.push({ id: 102, name: "Anjali", age: 22, email: "anjali@gmail.com", course: "JavaScript", mark: 35, photo: "images/anjali.jpg" });
+  students.push({ id: 103, name: "Arjun",  age: 20, email: "arjun@gmail.com",  course: "React",      mark: 65, photo: "images/arjun.jpg" });
+  students.push({ id: 104, name: "Meera",  age: 23, email: "meera@gmail.com",  course: "Python",     mark: 90, photo: "images/meera.jpg" });
+  students.push({ id: 105, name: "Nithin", age: 21, email: "nithin@gmail.com", course: "JavaScript", mark: 25, photo: "images/nithin.jpg" });
   saveStudents();
 }
 
