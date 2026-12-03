@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="/images/logo (2).jpg" alt="Logo">
+      <div><strong>EduTrack</strong><span>Student Management</span></div>
+    </div>
+    <p class="nav-label">MENU</p>
+    <nav>
+      <button class="nav-btn active" data-nav="dashboard">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-btn" data-nav="students">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Students
+      </button>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN AREA ===== -->
+  <div class="main">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="page-heading">
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSub">Overview of your students and results</p>
+      </div>
+      <div class="search-box top-search">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="topSearch" placeholder="Search by name, ID or course...">
+      </div>
+      <div class="profile">
+        <img class="avatar" src="/images/image.png" alt="Admin">
+        <div><strong>Admin</strong><span>Administrator</span></div>
+      </div>
+    </header>
+
+    <div id="message" class="message hidden"></div>
+
+    <!-- ===== PAGE 1: DASHBOARD ===== -->
+    <section id="page-dashboard" class="page">
+
+      <!-- data-go = which list opens on the Students page when the card is clicked -->
+      <div class="stats">
+        <div class="stat-card dark" data-go="all">
+          <div class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div><p>Total Students</p><h2 id="statTotal">0</h2><small>Registered students</small></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+          <div><p>Average Marks</p><h2 id="statAverage">0</h2><small>Out of 100</small></div>
+        </div>
+        <div class="stat-card" data-go="passed">
+          <div class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div>
+          <div><p>Passed Students</p><h2 id="statPassed">0</h2><small id="subPassed">0% pass rate</small></div>
+        </div>
+        <div class="stat-card" data-go="failed">
+          <div class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg></div>
+          <div><p>Failed Students</p><h2 id="statFailed">0</h2><small>Below 40 marks</small></div>
+        </div>
+      </div>
+
+      <div class="panels">
+        <div class="panel">
+          <h3>Students by Course</h3>
+          <div id="courseBars"></div>
+        </div>
+        <div class="panel">
+          <h3>Pass vs Fail</h3>
+          <div class="donut-wrap">
+            <div id="donut" class="donut"><span id="donutText">0%</span></div>
+            <ul class="legend">
+              <li><i class="dot pass-dot"></i> Passed <b id="legendPassed">0</b></li>
+              <li><i class="dot fail-dot"></i> Failed <b id="legendFailed">0</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Top Performers</h3>
+      <div id="cardGrid" class="card-grid"></div>
+    </section>
+
+    <!-- ===== PAGE 2: STUDENTS ===== -->
+    <section id="page-students" class="page hidden">
+      <div class="panel table-panel">
+
+        <div class="toolbar">
+          <div class="search-box">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" placeholder="Search by name, ID or course...">
+          </div>
+          <select id="courseFilter"></select>
+          <div class="tabs">
+            <button class="tab active" data-filter="all">All <span id="tabAll">0</span></button>
+            <button class="tab" data-filter="passed">Passed <span id="tabPassed">0</span></button>
+            <button class="tab" data-filter="failed">Failed <span id="tabFailed">0</span></button>
+          </div>
+          <button id="addBtn" class="btn">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Add Student
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Student</th><th>ID</th><th>Age</th><th>Course</th><th>Mark</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <p id="pageInfo">Showing 0 students</p>
+          <div class="page-controls">
+            <label class="rows-label">Rows
+              <select id="pageSize">
+                <option value="5" selected>5</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
+              </select>
+            </label>
+            <div id="pageButtons" class="page-buttons"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== POP-UP FORM (Add / Edit) ===== -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="formTitle">Add Student</h3>
+        <button type="button" id="closeBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div id="formMessage" class="message hidden"></div>
+
+      <form id="studentForm" class="form-card" novalidate>
+        <label>Student ID
+          <input type="number" id="studentId" placeholder="Student ID">
+        </label>
+        <label>Student Name
+          <input type="text" id="studentName" placeholder="Full name">
+        </label>
+        <label>Age
+          <input type="number" id="studentAge" placeholder="Student age">
+        </label>
+        <label>Email
+          <input type="email" id="studentEmail" placeholder="name@example.com">
+        </label>
+        <label>Course
+          <select id="studentCourse">
+            <option value="">Select a course</option>
+            <option>React</option>
+            <option>JavaScript</option>
+            <option>Python</option>
+            <option>HTML &amp; CSS</option>
+          </select>
+        </label>
+        <label>Mark (0 - 100)
+          <input type="number" id="studentMark" placeholder="e.g. 75">
+        </label>
+        <label class="photo-field">Photo (optional)
+          <input type="file" id="studentPhoto" accept="image/*">
+          <img id="photoPreview" class="preview" src="images/avatar-default.svg" alt="Photo preview">
+        </label>
+        <div class="form-actions">
+          <button type="submit" id="saveBtn" class="btn">Add Student</button>
+          <button type="button" id="cancelBtn" class="btn btn-light">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
